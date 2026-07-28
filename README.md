@@ -1,3 +1,7 @@
+> **This template has moved.** Development now happens in
+> [O0mix0O/melvor-idle-mods](https://github.com/O0mix0O/melvor-idle-mods), under
+> `template/`. This repository is kept for reference only.
+
 # MIM Template
 
 Template repository for building a new Melvor Idle mod, following the shared project
