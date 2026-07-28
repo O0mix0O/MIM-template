@@ -1,53 +1,33 @@
 const fs = require("fs");
 const path = require("path");
-const archiver = require("archiver");
+const { rootDir, getPackageInfo, zipMod } = require("./lib/zipMod");
 
-const rootDir = path.resolve(__dirname, ".."); // Move up one level
-const packageJsonPath = path.join(rootDir, "package.json");
-const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, "utf-8"));
-const version = packageJson.version;
-
-const outputDir = path.join(rootDir, "dist"); // Move up one level
-if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir);
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// Get the next test number
-const getNextTestNumber = () => {
-    const files = fs.readdirSync(outputDir);
-    const regex = new RegExp(`TEMPLATENAME_${version}-test-(\\d+)\\.zip`);
+const { name, version } = getPackageInfo();
+const outputDir = path.join(rootDir, "dist");
 
-    let maxTestNumber = 0;
-    for (const file of files) {
-        const match = file.match(regex);
-        if (match) {
-            const testNumber = parseInt(match[1], 10);
-            if (testNumber > maxTestNumber) {
-                maxTestNumber = testNumber;
-            }
-        }
+function getNextTestNumber() {
+  if (!fs.existsSync(outputDir)) {
+    return 1;
+  }
+
+  const regex = new RegExp(`^${escapeRegExp(name)}_${escapeRegExp(version)}-test-(\\d+)\\.zip$`);
+  let maxTestNumber = 0;
+  for (const file of fs.readdirSync(outputDir)) {
+    const match = file.match(regex);
+    if (match) {
+      maxTestNumber = Math.max(maxTestNumber, parseInt(match[1], 10));
     }
-    return maxTestNumber + 1;
-};
+  }
+  return maxTestNumber + 1;
+}
 
-const testNumber = getNextTestNumber();
-const zipFileName = `TEMPLATENAME_${version}-test-${testNumber}.zip`;
-const outputFilePath = path.join(outputDir, zipFileName);
+const zipFileName = `${name}_${version}-test-${getNextTestNumber()}.zip`;
 
-const output = fs.createWriteStream(outputFilePath);
-const archive = archiver("zip", { zlib: { level: 9 } });
-
-output.on("close", () => {
-    console.log(`Created zip file: ${outputFilePath} (${archive.pointer()} bytes)`);
+zipMod(zipFileName).catch((err) => {
+  console.error(err);
+  process.exit(1);
 });
-
-archive.on("error", (err) => {
-    throw err;
-});
-
-archive.pipe(output);
-
-const srcDir = path.join(rootDir, "src"); // Move up one level
-archive.directory(srcDir, false);
-
-archive.finalize();

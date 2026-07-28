@@ -7,7 +7,7 @@ const distDir = path.join(rootDir, "dist");
 // Check if dist/ exists before attempting to delete files
 if (fs.existsSync(distDir)) {
     const files = fs.readdirSync(distDir);
-    
+
     files.forEach(file => {
         const filePath = path.join(distDir, file);
         fs.unlinkSync(filePath);

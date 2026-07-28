@@ -1,7 +1,13 @@
 {
-  "name": "TEMPLATENAME",
+  "name": "template",
   "version": "1.0.0",
+  "description": "Template repository for building a new Melvor Idle mod.",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/O0mix0O/MIM-template.git"
+  },
   "dependencies": {
     "archiver": "^7.0.1"
   },
@@ -9,11 +15,5 @@
     "build": "node scripts/build.js",
     "clean": "node scripts/cleanDist.js",
     "publish": "npm run clean && node scripts/publish.js"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
   }
 }

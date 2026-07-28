@@ -1,10 +1,53 @@
-# MIM-template
-Template for Melvor Idle Mod
+# MIM Template
 
-## README must contain:
-- Description of the the mod with the purpose it serves / enhancement it brings / problem it solves
-- A brief overview of how it works
-- How to access the feature (if applicable)
-- Any known bugs
-- Future upgrade plans
-- That it is compatible with version 1.3.1 of the game and has been tested on a Windows 11 laptop and a Pixel 8 Pro phone
+Template repository for building a new Melvor Idle mod, following the shared project
+skeleton used by every mod in this collection.
+
+<!--
+Fill in every section below before publishing:
+- Description: what the mod does, what problem it solves or enhancement it brings
+- How it works: a brief technical overview
+- Settings: any Mod Settings menu options the mod exposes (omit this section if none)
+- Installation: link to the mod.io listing once it exists
+- Compatibility: confirm against the version of the game and platforms you tested on
+- Known issues: anything you know is broken or incomplete
+- Planned improvements: anything you intend to add later
+-->
+
+## Description
+
+_Describe the mod here._
+
+## How it works
+
+_Explain how the mod achieves its effect._
+
+## Settings
+
+_List any Mod Settings menu options, or remove this section if the mod has none._
+
+## Installation
+
+Install via the Melvor Idle Mod Manager (mod.io).
+
+## Compatibility
+
+Tested and working on:
+- Melvor Idle 1.3.1 — Steam — Windows 11
+- Melvor Idle 1.3.1 — Android — Google Pixel 8 Pro
+
+## Known issues
+
+_None currently known._
+
+## Planned improvements
+
+_None currently planned._
+
+## Credits
+
+Built for the Melvor Idle community.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
